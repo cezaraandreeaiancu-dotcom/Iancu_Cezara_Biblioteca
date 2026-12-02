@@ -52,18 +52,16 @@ public class BooksController : Controller
         return View(book);
     }
 
-    // GET: BOOKS/Create
+    // GET: Books/Create
     public IActionResult Create()
     {
+        PopulateDropdowns(null, null);
         return View();
     }
 
-    // POST: BOOKS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("ID,Title,Year,Price,Description,AuthorID,Author,GenreID,Genre,Orders,Publishers")] Book book)
+    // POST: Books/Create
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create([Bind("Title,Year,Price,Description,AuthorID,GenreID")] Book book)
     {
         if (ModelState.IsValid)
         {
@@ -71,9 +69,9 @@ public class BooksController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        PopulateDropdowns(book.AuthorID, book.GenreID);
         return View(book);
     }
-
     // GET: Books/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
