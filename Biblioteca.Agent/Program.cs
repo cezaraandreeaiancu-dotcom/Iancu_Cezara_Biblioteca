@@ -1,4 +1,4 @@
-// Biblioteca.Agent 
+﻿// Biblioteca.Agent 
 // 1 = inspector (fara model de limbaj): ce vede clientul MCP
 // 2 = agentul: Ollama + tool-urile MCP ale Bibliotecii
 using System.Text.Json;
@@ -20,8 +20,15 @@ var transport = new HttpClientTransport(new HttpClientTransportOptions
 await using McpClient mcp = await McpClient.CreateAsync(transport);
 IList<McpClientTool> tools = await mcp.ListToolsAsync();
 
-Console.Write("1 Inspector ; 2 Agent > ");
-if (Console.ReadLine() == "1") await Inspector(); else await Agent();
+Console.Write("1 Inspector ; 2 Agent ; 4 Evaluare > ");
+switch (Console.ReadLine())
+{
+    case "1": await Inspector(); break;
+    case "4": await Evaluare.RunAsync(tools, OllamaEndpoint, Model); break;
+    default: await Agent(); break;
+}
+Console.WriteLine("\nApasa Enter ca sa inchizi...");
+Console.ReadLine();
 
 //  Misiunea 1 (Inspectorul) 
 async Task Inspector()
